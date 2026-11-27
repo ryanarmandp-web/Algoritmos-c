@@ -1,0 +1,19 @@
+.Const
+
+.Data?
+	res1 Byte 5 Dup(?);res de texto para pasar el resultado
+.Data
+	num1 DWord 04H ;num1=4
+	num2 DWord 0AH ;num2=10
+	res DWord 00H ;res=0
+	titulo Byte "el resultado es:", 0
+.Code
+
+start:
+	Mov Eax, num1 ;asigno a eax el valor de num1
+	IMul Eax, num2 ;multiplico a eax por el valor de num2
+	Add res, Eax ;asigno a res el resultado de la multiplicacion
+	Invoke dwtoa, res, Addr res1 ;asigno a res1 el valor de res en forma de texto
+	Invoke MessageBox, 0, Addr res1, Addr titulo, MB_OK ;imprimo el resultado
+
+End start

@@ -1,0 +1,34 @@
+.Const
+
+.Data?
+	vida Byte 5 Dup(?)
+.Data
+	golpe1 DWord 014H
+	golpe2 DWord 0FH
+	golpe3 DWord 013H
+	suma DWord 00H
+	comp DWord 032H
+	menor Byte "armadura intacta", 0
+	mayor Byte "menos 10 de vida ", 0
+	act Byte "estado de combate actualizado", 0
+	estado Byte "info"
+
+.Code
+
+start:
+	Mov Eax, golpe1
+	Add Eax, golpe2
+	Add Eax, golpe3
+	Add suma, Eax
+	Cmp Eax, comp
+	Jg dano
+
+	Invoke MessageBox, 0, Addr menor, Addr estado, MB_OK
+	Jmp salida
+dano:
+	Sub comp, 10
+	Invoke dwtoa, comp, Addr vida
+	Invoke MessageBox, 0, Addr vida, Addr mayor, MB_OK
+salida:
+	Invoke MessageBox, 0, Addr act, Addr estado, MB_OK
+End start

@@ -1,0 +1,26 @@
+.Const
+Comment *
+esta seccion es para definir valores constantes
+*
+.Data?
+Comment*
+	definir variables que
+	no tienen un valor inicial
+*
+.Data
+Comment*
+	Definir variables que 
+	si tienen un valor inicial
+*
+titulo Byte "Informacion", 0
+mensaje Byte "Hola Ryan", 0
+.Code
+
+start:
+Comment*
+	aqui va la logica de programacion
+*
+	Invoke MessageBox, 0, Addr mensaje, Addr titulo, MB_OK
+	Invoke ExitProcess, 0
+
+End start

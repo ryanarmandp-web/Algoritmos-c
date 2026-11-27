@@ -1,0 +1,20 @@
+.Const
+
+.Data?
+	res1 Byte 5 Dup(?)
+.Data
+	num1 DWord 03H
+	num2 DWord 0AH
+	res DWord 00H
+	titulo Byte "el resultado es: ", 0
+.Code
+
+start:
+	Mov Eax, num2
+	Sub Eax, num1
+	Add res, Eax
+	Invoke dwtoa, res, Addr res1
+	Invoke MessageBox, 0, Addr res1, Addr titulo, MB_OK
+
+
+End start

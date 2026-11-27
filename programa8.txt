@@ -1,0 +1,36 @@
+.Const
+
+.Data?
+	res1 Byte 5 Dup(?);hago a res pero para que sea texto
+.Data
+	;aqui asigno mis variables byte,dword
+	cant1 DWord 04H
+	cant2 DWord 02H
+	cant3 DWord 05H
+	precio1 DWord  019H
+	precio2 DWord  03CH
+	precio3 DWord  0FH
+	res DWord 00H
+	titulo Byte "el total de su compra es: ", 0
+
+.Code
+
+start:
+	;hago las operaciones correspondiente
+	Mov Eax, cant1
+	IMul Eax, precio1
+	Mov Ebx, Eax
+	Mov Eax, cant2
+	IMul Eax, precio2
+	Add Ebx, Eax
+	Mov Eax, cant3
+	IMul Eax, precio3
+	Add Ebx, Eax
+	Add res, Ebx
+	;paso a res a forma de texto
+	Invoke dwtoa, res, Addr res1
+	;imprimo el resultado
+	Invoke MessageBox, 0, Addr res1, Addr titulo, MB_OK
+
+
+End start

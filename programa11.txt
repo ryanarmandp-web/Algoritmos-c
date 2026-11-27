@@ -1,0 +1,37 @@
+.Const
+
+.Data?
+;espacio para variables sin valor 
+	total Byte 5 Dup(?)
+.Data
+;espacio para vaariables con valor
+	precio DWord 0aH
+	cant DWord 04H
+	tot DWord 00H
+	comp DWord 03CH
+	titulo Byte "no hay descuento", 0
+	titulo2 Byte "tienes un descuento del 10%", 0
+	depedida Byte "gracias por su compra", 0
+	adios Byte "adios", 0
+.Code
+
+start:
+
+;operacion para obtener el total
+	Mov Eax, precio
+	IMul Eax, cant
+	Add tot, Eax
+;comparamos el total con 60 para ver si se hace descuento o no
+	Cmp Eax, comp
+	Jge descuento; jge = >= greater than o equal
+;se ejecuta si no se cumplio
+	Invoke dwtoa, tot, Addr total
+	Invoke MessageBox, 0, Addr total, Addr titulo, MB_OK
+	Jmp salida
+descuento:;se ejecuta si;si se cumplio
+	Sub tot, 10
+	Invoke dwtoa, tot, Addr total
+	Invoke MessageBox, 0, Addr total, Addr titulo2, MB_OK
+salida:
+	Invoke MessageBox, 0, Addr adios, Addr depedida, MB_OK
+End start

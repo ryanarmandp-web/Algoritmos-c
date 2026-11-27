@@ -1,0 +1,33 @@
+.Const
+
+.Data?
+
+.Data
+;espacio para variables
+	edad DWord 01H
+	mayor DWord 012H
+	menor Byte "eres menor :(", 0
+	mayort Byte "eres mayor :)", 0
+	no Byte "no pasas ", 0
+	yes Byte "si pasas ", 0
+	adios Byte "Adios ", 0
+	titulo Byte "Despedida", 0
+
+.Code
+
+start:
+;codigo para comparar
+	Mov Eax, edad
+	;compara si eax(edad) es mayor o igual a 18
+	Cmp Eax, mayor
+	;si,si ejecuta el bloque de codigo es_mayor
+	Jge es_mayor
+	;sino ejecuta este mensaje
+	Invoke MessageBox, 0, Addr menor, Addr no, MB_OK
+	;salta a salida para mostrar un mensaje de despedida
+	Jmp salida
+es_mayor:
+	Invoke MessageBox, 0, Addr mayort, Addr yes, MB_OK
+salida:
+	Invoke MessageBox, 0, Addr adios, Addr titulo, MB_OK
+End start

@@ -1,0 +1,25 @@
+.Const
+
+.Data?
+res1 Byte 5 Dup(?)
+.Data
+	num1 DWord 03H ;num1=3
+	num2 DWord 0BH ;num2=11
+	num3 DWord 0CH ;num3=12
+	num4 DWord 01H ;num4=1
+	res DWord 00H ;res=0
+	titulo Byte "el resultado es de: ", 0
+.Code
+
+start:
+
+	Mov Eax, num1
+	Add Eax, num2
+	Add Eax, num3
+	Add Eax, num4
+	Add res, Eax
+	Invoke dwtoa, res, Addr res1
+	Invoke MessageBox, 0, Addr res1, Addr titulo, MB_OK
+
+
+End start

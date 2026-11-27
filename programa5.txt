@@ -1,0 +1,25 @@
+.Const
+
+.Data?
+	res1 Byte 5 Dup(?)
+.Data
+	;espacio para variables
+	num1 DWord 03H
+	num2 DWord 0AH
+	res DWord 00H
+	titulo Byte "el resultado es: ", 0
+.Code
+
+start:
+;operacion de multiplicacion
+	Mov Eax, num1
+	IMul Eax, num2
+	Add res, Eax
+	;convierte el re de dato a texto
+	Invoke dwtoa, res, Addr res1
+	;imprime el res
+	Invoke MessageBox, 0, Addr res1, Addr titulo, MB_OK
+
+
+
+End start

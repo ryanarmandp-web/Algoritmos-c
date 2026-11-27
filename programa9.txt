@@ -1,0 +1,37 @@
+.Const
+
+.Data?
+	;variables que seran para mostrar el resultado
+	pe Byte 5 Dup(?)
+	ar Byte 5 Dup(?)
+.Data
+	;Asignacion de las variables que se necesitan
+	area DWord 00H
+	base DWord 04H
+	altura DWord 05H
+	perimetro DWord 00H
+	titulo Byte "el perimetro es de: ", 0
+	titulo2 Byte "el area es de: ", 0
+
+.Code
+
+start:
+	;operaciones para perimetro
+	Mov Eax, altura
+	Add Eax, base
+	IMul Eax, 2
+	Add perimetro, Eax
+	;operacion para area
+	Mov Eax, altura
+	IMul Eax, base
+	Add area, Eax
+	;convertimos el area y el perimetro a texto
+	Invoke dwtoa, perimetro, Addr pe
+	Invoke dwtoa, area, Addr ar
+	;imprimimos los resultados
+	Invoke MessageBox, 0, Addr pe, Addr titulo, MB_OK
+	Invoke MessageBox, 0, Addr ar, Addr titulo2, MB_OK
+
+
+
+End start

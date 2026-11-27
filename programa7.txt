@@ -1,0 +1,27 @@
+.Const
+
+.Data?
+	res1 Byte 5 Dup(?);res pero en texto
+.Data
+	a DWord 03H ;res = 3
+	b DWord 05H ;res = 5
+	w DWord 02H ;res = 2
+	d DWord 05H;res = 5
+	res DWord 00H;res = 0
+	titulo Byte "el resultado es: ", 0
+
+
+.Code
+
+start:
+	Mov Eax, a;asigno 3
+	Mov Ebx, b;asigno 5
+	IMul Eax, Ebx;multiplico 3*5
+	Add Eax, w;sumo 2
+	Sub Eax, d;resto 5
+	Add res, Eax;añado el resultado a res
+	Invoke dwtoa, res, Addr res1;convierto el res a texto
+	Invoke MessageBox, 0, Addr res1, Addr titulo, MB_OK ;imprimo el res
+
+
+End start

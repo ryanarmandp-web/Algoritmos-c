@@ -1,0 +1,22 @@
+.Const
+
+.Data?
+res2 Byte 5 Dup(?) ;variable para almacenar res en forma de texto
+.Data
+num1 DWord 07H ;num1 = 7
+num2 DWord 0AH ;num2 = 10
+res DWord 00H ;res = 0
+titulo Byte "El resultado es:", 0
+
+.Code
+
+start:
+
+	Mov Eax, num1 ;asigno a eax el valor de num1
+	Add Eax, num2 ;le sumo a eax el valor de num2
+	Add res, Eax ;le asigno el resultado de la suma a res
+	Invoke dwtoa, res, Addr res2 ;asigno el valor de res en forma de texto a res2
+	Invoke MessageBox, 0, Addr res2, Addr titulo, MB_OK ;imprimo el resultado
+
+End start
+
