@@ -1,0 +1,41 @@
+.Const
+
+.Data?
+    totalTexto Byte 10 Dup(?)
+
+.Data
+    gasto1 DWord 0EH        ; 14 gasto sector 1
+    gasto2 DWord 0CH        ; 12 gasto sector 2
+    gasto3 DWord 0AH        ; 10 gasto sector 3
+    suma   DWord 00H
+    comp   DWord 01EH       ; 30, limite de consumo
+    menor  Byte "Consumo eficiente: modo crucero activo", 0
+    mayor  Byte "Consumo excesivo: reduciendo potencia de impulso", 0
+    act    Byte "Telemetria transmitida", 0
+    estado Byte "info", 0
+
+.Code
+
+start:
+    Mov Eax, gasto1         ; Eax = gasto1
+    Add Eax, gasto2         ; Eax = gasto1 + gasto2
+    Add Eax, gasto3         ; Eax = + gasto3, ya es el total
+    Add suma, Eax           ; Guardamos total en suma
+
+    Cmp Eax, comp           ; ¿Total > 30 ?
+    Jg excesivo             ; Si es mayor, salta a excesivo
+
+    ; --- Si es <= 30 ---
+    Invoke dwtoa, Eax, Addr totalTexto
+    Invoke MessageBox, 0, Addr totalTexto, Addr menor, MB_OK
+    Jmp salida
+
+excesivo:
+    Sub Eax, 10             ; Total = total - 10, reduce potencia
+    Mov suma, Eax
+    Invoke dwtoa, Eax, Addr totalTexto
+    Invoke MessageBox, 0, Addr totalTexto, Addr mayor, MB_OK
+
+salida:
+    Invoke MessageBox, 0, Addr act, Addr estado, MB_OK
+End start

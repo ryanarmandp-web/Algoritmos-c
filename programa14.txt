@@ -1,0 +1,38 @@
+.Const
+
+.Data?
+    vida Byte 5 Dup(?)  ; Para guardar el numero como texto
+
+.Data
+    peso1 DWord 046H   ; 70, peso 1
+    peso2 DWord 041H   ; 65, peso 2
+    peso3 DWord 04BH   ; 75, peso 3
+    suma DWord 00H     ; Aqui se guarda el total
+    comp DWord 0D2H    ; 210, peso exacto
+    exacta Byte "Carga de calibracion exacta detectada", 0
+    estandar Byte "Carga estandar de operacion", 0
+    final Byte "Puertas cerrandose", 0
+    estado Byte "info", 0
+
+.Code
+start:
+    Mov Eax, peso1     ; Eax = 70
+    Add Eax, peso2     ; Eax = 70 + 65 = 135
+    Add Eax, peso3     ; Eax = 135 + 75 = 210
+    Add suma, Eax      ; Guardamos 210 en suma
+
+    Cmp Eax, comp      ; ¿210 == 210?
+    Je esExacta        ; Si es igual, va a exacta
+
+    ; Si NO es igual, es carga estandar
+    Invoke dwtoa, suma, Addr vida
+    Invoke MessageBox, 0, Addr vida, Addr estandar, MB_OK
+    Jmp salida
+
+esExacta:
+    Invoke MessageBox, 0, Addr exacta, Addr estado, MB_OK
+
+salida:
+    Invoke MessageBox, 0, Addr final, Addr estado, MB_OK
+    Invoke ExitProcess, 0
+End start

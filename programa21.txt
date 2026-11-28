@@ -1,0 +1,45 @@
+
+.Const
+
+.Data?
+    totalTexto Byte 10 Dup(?)
+
+.Data
+    enemigo1 DWord 01EH      ; 30 exp enemigo 1
+    enemigo2 DWord 023H      ; 35 exp enemigo 2
+    enemigo3 DWord 01CH      ; 28 exp enemigo 3
+    enemigo4 DWord 020H      ; 32 exp enemigo 4
+    suma     DWord 00H
+    comp     DWord 078H      ; 120, exp para subir de nivel
+    nivel    DWord 05H       ; Nivel actual = 5
+    mayor    Byte "Subiste de nivel", 0
+    menor    Byte "Insuficiente: sigue luchando", 0
+    act      Byte "Guardando progreso del juego", 0
+    estado   Byte "info", 0
+
+.Code
+
+start:
+    Mov Eax, enemigo1       ; Eax = enemigo1
+    Add Eax, enemigo2       ; Eax = + enemigo2
+    Add Eax, enemigo3       ; Eax = + enemigo3
+    Add Eax, enemigo4       ; Eax = + enemigo4, ya es el total
+    Add suma, Eax
+
+    Cmp Eax, comp           ; ¿Total >= 120 ?
+    Jge subeNivel           ; Si es mayor o igual, salta a subir nivel
+
+    ; --- Si es < 120 ---
+    Invoke dwtoa, Eax, Addr totalTexto
+    Invoke MessageBox, 0, Addr totalTexto, Addr menor, MB_OK
+    Jmp salida
+
+subeNivel:
+    Inc nivel               ; Nivel = nivel + 1
+    Mov Eax, nivel          ; Eax = nuevo nivel para mostrarlo
+    Invoke dwtoa, Eax, Addr totalTexto
+    Invoke MessageBox, 0, Addr totalTexto, Addr mayor, MB_OK
+
+salida:
+    Invoke MessageBox, 0, Addr act, Addr estado, MB_OK
+End start

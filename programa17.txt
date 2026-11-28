@@ -1,0 +1,38 @@
+.Const
+
+.Data?
+    vida Byte 5 Dup(?)  ; Para guardar el numero como texto
+
+.Data
+    temp_subida DWord 019H ; 25, temperatura inicial
+    aumento DWord 00H      ; Aqui se guarda el resultado
+    comp DWord 050H        ; 80, limite seguro
+    peligro Byte "Peligro: refrigeracion liquida al maximo", 0
+    seguro Byte "Temperatura dentro de rango seguro", 0
+    final Byte "Lectura del socket finalizada", 0
+    estado Byte "info", 0
+
+.Code
+start:
+    Mov Eax, temp_subida ; Eax = 25
+    Mov Ebx, 04H         ; Ebx = 4
+    Mul Ebx              ; Eax = 25 * 4 = 100
+    Add aumento, Eax     ; Guardamos 100 en aumento
+
+    Cmp Eax, comp        ; ¿100 > 80?
+    Jg esPeligro         ; Si es mayor, va a peligro
+
+    ; Si es menor o igual, es seguro
+    Invoke dwtoa, aumento, Addr vida
+    Invoke MessageBox, 0, Addr vida, Addr seguro, MB_OK
+    Jmp salida
+
+esPeligro:
+    Sub aumento, 0FH     ; 100 - 15 = 85
+    Invoke dwtoa, aumento, Addr vida
+    Invoke MessageBox, 0, Addr vida, Addr peligro, MB_OK
+
+salida:
+    Invoke MessageBox, 0, Addr final, Addr estado, MB_OK
+    Invoke ExitProcess, 0
+End start

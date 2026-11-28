@@ -1,0 +1,45 @@
+.Const
+
+.Data?
+    totalTexto Byte 10 Dup(?)
+
+.Data
+    tramo1 DWord 0C8H        ; 200 tramos dia 1
+    tramo2 DWord 0FAH        ; 250 tramos dia 2
+    tramo3 DWord 012CH       ; 300 tramos dia 3
+    tramo4 DWord 0BEH        ; 190 tramos dia 4
+    tramo5 DWord 0AAH        ; 170 tramos dia 5
+    suma   DWord 00H         ; Aqui se guarda el total
+    comp   DWord 03E8H       ; 1000, limite para el bonus
+    mayor  Byte "Meta diaria superada con bonus", 0
+    menor  Byte "Objetivo basico alcanzado", 0
+    act    Byte "Sincronizando reloj", 0
+    estado Byte "info", 0
+
+.Code
+
+start:
+    Mov Eax, tramo1         ; Eax = tramo1
+    Add Eax, tramo2         ; Eax = tramo1 + tramo2
+    Add Eax, tramo3         ; Eax = + tramo3
+    Add Eax, tramo4         ; Eax = + tramo4
+    Add Eax, tramo5         ; Eax = + tramo5, ya es el total
+    Add suma, Eax           ; Guardamos total en suma
+
+    Cmp Eax, comp           ; ¿Total > 1000 ?
+    Jg bonus                ; Si es mayor, salta a bonus
+
+    ; --- Si es <= 1000 ---
+    Invoke dwtoa, Eax, Addr totalTexto   ; Convierte total a texto
+    Invoke MessageBox, 0, Addr totalTexto, Addr menor, MB_OK
+    Jmp salida
+
+bonus:
+    Add Eax, 100            ; Bonus: total = total + 100
+    Mov suma, Eax           ; Actualiza suma
+    Invoke dwtoa, Eax, Addr totalTexto
+    Invoke MessageBox, 0, Addr totalTexto, Addr mayor, MB_OK
+
+salida:
+    Invoke MessageBox, 0, Addr act, Addr estado, MB_OK
+End start

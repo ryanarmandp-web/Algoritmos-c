@@ -1,0 +1,37 @@
+.Const
+
+.Data?
+    vida Byte 5 Dup(?)  ; Para guardar el numero como texto
+
+.Data
+    muestra DWord 032H ; 50, muestra de voltaje
+    suma DWord 00H     ; Aqui se guarda el resultado
+    comp DWord 0C8H    ; 200, voltaje optimo
+    optimo Byte "Voltaje optimo: balance de energia correcto", 0
+    fuera Byte "Voltaje fuera de norma", 0
+    final Byte "Registro guardado en memoria", 0
+    estado Byte "info", 0
+
+.Code
+start:
+    Mov Eax, muestra   ; Eax = 50
+    Mov Ebx, 04H       ; Ebx = 4
+    IMul Ebx, Eax      ; Ebx = 4 * 50 = 200, Eax se queda en 50
+    Add suma, Eax      ; Guardamos 50 en suma, no 200
+
+    Cmp Eax, comp      ; ¿50 == 200?
+    Je esOptimo        ; Si es igual, va a optimo
+
+    ; Si NO es igual, esta fuera de norma
+    Invoke dwtoa, suma, Addr vida
+    Invoke MessageBox, 0, Addr vida, Addr fuera, MB_OK
+    Jmp salida
+
+esOptimo:
+    Invoke MessageBox, 0, Addr optimo, Addr estado, MB_OK
+
+salida:
+    Invoke MessageBox, 0, Addr final, Addr estado, MB_OK
+    Invoke ExitProcess, 0
+
+End start

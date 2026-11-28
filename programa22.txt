@@ -1,0 +1,24 @@
+
+.Code
+
+start:
+    Mov Eax, materia1       ; Eax = materia1
+    Add Eax, materia2       ; Eax = + materia2
+    Add Eax, materia3       ; Eax = + materia3, ya es el total
+    Add suma, Eax
+
+    Cmp Eax, comp           ; ¿Total >= 45 ?
+    Jge habilitado          ; Si es mayor o igual, salta a habilitado
+
+    ; --- Si es < 45 ---
+    Invoke dwtoa, Eax, Addr totalTexto
+    Invoke MessageBox, 0, Addr totalTexto, Addr menor, MB_OK
+    Jmp salida
+
+habilitado:
+    Invoke dwtoa, Eax, Addr totalTexto
+    Invoke MessageBox, 0, Addr totalTexto, Addr mayor, MB_OK
+
+salida:
+    Invoke MessageBox, 0, Addr act, Addr estado, MB_OK
+End start

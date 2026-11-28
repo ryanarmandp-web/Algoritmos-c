@@ -1,0 +1,43 @@
+.Const
+
+.Data?
+    totalTexto Byte 10 Dup(?)
+
+.Data
+    paquete1 DWord 014H      ; 20 paquete 1
+    paquete2 DWord 012H      ; 18 paquete 2
+    paquete3 DWord 010H      ; 16 paquete 3
+    paquete4 DWord 00EH      ; 14 paquete 4
+    suma     DWord 00H
+    comp     DWord 040H      ; 64, limite del buffer
+    menor    Byte "Buffer suficiente: listo para procesar", 0
+    mayor    Byte "Riesgo de desbordamiento: descartando paquete", 0
+    act      Byte "Canal libre", 0
+    estado   Byte "info", 0
+
+.Code
+
+start:
+    Mov Eax, paquete1       ; Eax = paquete1
+    Add Eax, paquete2       ; Eax = + paquete2
+    Add Eax, paquete3       ; Eax = + paquete3
+    Add Eax, paquete4       ; Eax = + paquete4, ya es el total
+    Add suma, Eax           ; Guardamos total en suma
+
+    Cmp Eax, comp           ; ¿Total > 64 ?
+    Jg desbordado           ; Si es mayor, salta a desbordado
+
+    ; --- Si es <= 64 ---
+    Invoke dwtoa, Eax, Addr totalTexto
+    Invoke MessageBox, 0, Addr totalTexto, Addr menor, MB_OK
+    Jmp salida
+
+desbordado:
+    Sub Eax, 16             ; Total = total - 16, descarta paquete
+    Mov suma, Eax
+    Invoke dwtoa, Eax, Addr totalTexto
+    Invoke MessageBox, 0, Addr totalTexto, Addr mayor, MB_OK
+
+salida:
+    Invoke MessageBox, 0, Addr act, Addr estado, MB_OK
+End start

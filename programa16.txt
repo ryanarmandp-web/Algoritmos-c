@@ -1,0 +1,38 @@
+.Const
+
+.Data?
+    vida Byte 5 Dup(?)  ; Para guardar el numero como texto
+
+.Data
+    acel DWord 014H    ; 20, aceleracion inicial
+    indice DWord 00H   ; Aqui se guarda el resultado
+    comp DWord 064H    ; 100, valor para crucero
+    regula Byte "Regulando flujo de combustible", 0
+    crucero Byte "Velocidad de crucero estabilizada", 0
+    final Byte "Ciclo de control completado", 0
+    estado Byte "info", 0
+
+.Code
+start:
+    Mov Eax, acel      ; Eax = 20
+    Mov Ebx, 05H       ; Ebx = 5
+    Mul Ebx            ; Eax = 20 * 5 = 100
+    Add indice, Eax    ; Guardamos 100 en indice
+
+    Cmp Eax, comp      ; ¿100 == 100?
+    Jne esRegula       ; Si NO es igual, va a regula
+
+    ; Si es igual, es crucero
+    Invoke dwtoa, indice, Addr vida
+    Invoke MessageBox, 0, Addr vida, Addr crucero, MB_OK
+    Jmp salida
+
+esRegula:
+    Sub indice, 05H    ; indice = indice - 5
+    Invoke dwtoa, indice, Addr vida
+    Invoke MessageBox, 0, Addr vida, Addr regula, MB_OK
+
+salida:
+    Invoke MessageBox, 0, Addr final, Addr estado, MB_OK
+    Invoke ExitProcess, 0
+End start
